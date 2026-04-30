@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cek Weton & Wuku</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .hasil {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>🔮 Cek Weton & Wuku</h1>
+    <p>Masukkan tanggal lahir kamu</p>
+
+    <input type="date" id="tanggal">
+    <button onclick="cek()">Cek Sekarang</button>
+
+    <div class="hasil" id="hasil"></div>
+  </div>
+
+  <script>
+    const pasaran = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"];
+
+    const wuku = [
+      "Sinta","Landep","Wukir","Kurantil","Tolu","Gumbreg",
+      "Warigalit","Warigagung","Julungwangi","Sungsang",
+      "Galungan","Kuningan","Langkir","Mandasiya","Julungpujut",
+      "Pahang","Kuruwelut","Marakeh","Tambir","Medangkungan",
+      "Maktal","Wuye","Manahil","Prangbakat","Bala",
+      "Wugu","Wayang","Kulawu","Dukut","Watugunung"
+    ];
+
+    function cek() {
+      let input = document.getElementById("tanggal").value;
+      if (!input) {
+        alert("Masukkan tanggal dulu!");
+        return;
+      }
+
+      let tgl = new Date(input);
+
+      let hari = tgl.toLocaleDateString('id-ID', { weekday: 'long' });
+
+      let base = new Date("1900-01-01");
+      let selisih = Math.floor((tgl - base) / (1000 * 60 * 60 * 24));
+
+      let pas = pasaran[(selisih % 5 + 5) % 5];
+      let w = wuku[Math.floor(((selisih % 210) + 210) % 210 / 7)];
+
+      document.getElementById("hasil").innerHTML = `
+        <p>📅 Hari: <b>${hari}</b></p>
+        <p>🧿 Pasaran: <b>${pas}</b></p>
+        <p>🔁 Wuku: <b>${w}</b></p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
